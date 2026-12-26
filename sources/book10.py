@@ -34,11 +34,11 @@ def ppm():
          +table(['크기가 정하는 것','결과'],[['소금이 서 있을 때','삽의 등불이 허리 아래에 온다. 빛이 얼굴을 아래에서 비춘다'],['소금이 무릎을 꿇고 몸을 숙일 때','삽과 눈높이가 같아진다. 이마를 댈 수 있다'],['데겔이 책상 위에 있을 때','앉은 소금과 화면의 높이가 같다. 마주 보고 이야기한다']],['34%','66%']))
     hd,rw=rows('렌즈와 벽의 너비, 카메라에서 벽까지 6m')
     page(h2('42-3','평면도 — 카메라 자리를 먼저 정한다')+'<p>위에서 내려다본 그림에 벽, 배우, 카메라를 놓습니다. 카메라 자리를 A, B, C 셋으로 묶으면 조명을 옮기는 횟수가 줄어듭니다. 같은 자리의 컷은 장면이 달라도 이어서 찍습니다.</p>'
-         +''.join(f'<figure style="margin:2mm 0 3mm"><img src="{IMG}pm_{k}.jpg" style="width:100%;height:{hh}mm;object-fit:cover"><figcaption>{c}</figcaption></figure>' for k,hh,c in [('pl_a',99,'보관실. 배우에서 벽까지 3m 이상 띄운다. 부채꼴은 카메라가 보는 범위'),('pl_b',95,'승강장. 두 사람 사이 2m. 바닥은 같고 벽 화면과 소품만 바꾼다')]))
+         +''.join(f'<figure style="margin:2mm 0 3mm"><img src="{IMG}pm_{k}.jpg" style="width:100%;height:{hh}mm;object-fit:cover"><figcaption>{c}</figcaption></figure>' for k,hh,c in [('pl_a',90,'보관실. 배우에서 벽까지 3m 이상 띄운다. 부채꼴은 카메라가 보는 범위'),('pl_b',90,'승강장. 벽과 카메라 자리는 위와 같고, 벽 화면과 소품만 바꾼다')]))
     hd,rw=rows('벽에 띄울 화면 목록'); h3,r3=rows('장면별 의상과 분장')
     page(h2('42-4','벽 화면과 의상 — 장면 번호로 묶는다')+'<p>벽에 띄울 화면은 여덟 가지지만 새로 만드는 공간은 넷입니다. 일정표 벽은 평면 영상이고, 나머지 셋은 같은 공간에서 불을 끄거나 켠 것입니다. 만들 것이 줄어드는 만큼 시험할 시간이 늘어납니다.</p>'
-         +small(table(hd,rw,['9%','25%','23%','21%','22%']))
-         +'<div class="grid g4">'+im('vp_hall',18,'L1. 평소')+im('g508',18,'L2. 정전')+im('g108',18,'L4. 종이의 도시')+im('g303',18,'L8. 형광등')+'</div>'
+         +small(table(hd,rw,['8%','21%','22%','28%','21%']))
+         +'<div class="grid g4">'+im('vp_hall',21,'L1. 평소')+im('g508',21,'L2. 정전')+im('g108',21,'L4. 종이의 도시')+im('g303',21,'L8. 형광등')+'</div>'
          +h2('','장면별 의상과 분장')+small(table(h3,r3,['10%','34%','22%','34%']))
          +warn('컬러 렌즈는 이어서 네 시간을 넘기지 않습니다. 벽을 바꾸는 시간에 빼고, 눈이 아프다고 하면 바로 멈춥니다.'))
     def sc(s):
@@ -61,15 +61,15 @@ def ppm():
     hd,rw=rows('보관실, 밤과 정전. 15컷')
     page(h2('42-8','콜시트 — 하루를 시간으로 나눈다')+'<p>콜시트는 그날 모이는 사람 모두가 받는 한 장입니다. 사흘 가운데 첫째 날입니다. 장면 번호 순서가 아니라 <b>벽의 밝기 순서</b>로 찍습니다. 벽을 어둡게 바꾸고 노출을 다시 맞추는 일은 하루에 한 번이면 충분합니다.</p>'
          +small(table(hd,rw,['12%','24%','36%','28%']))
-         +'<div class="grid g3">'+im('g501',22,'1-2. 오후 3시 30분')+im('g523',22,'7-3. 같은 자리, 5시')+im('g107',22,'3-5. 아침 9시 30분')+'</div>'
+         +'<div class="grid g3">'+im('g501',30,'1-2. 오후 3시 30분','center 20%')+im('g523',30,'7-3. 같은 자리, 5시','center 20%')+im('g107',30,'3-5. 아침 9시 30분','center 20%')+'</div>'
          +h2('','시간표를 짜는 순서')+steps(['컷을 벽 화면별로 묶는다. 같은 화면은 붙여 찍는다.','한 컷에 15–25분을 준다. 달리나 편지처럼 다시 놓아야 하는 컷은 두 배로 잡는다.','바꾸는 시간 20분을 따로 적는다. 배우는 이때 렌즈를 빼고 쉰다.','점심 전에 대사가 많은 컷을, 저녁에 말 없는 컷을 둔다.','마지막 30분은 비워 백업한다. 두 벌이 끝나기 전에는 카드를 지우지 않는다.'])
          +point('1-2와 7-3은 처음과 끝에서 만나는 짝입니다. 같은 자리, 같은 렌즈로 이어서 찍고 <b>눈이 가는 곳만</b> 바꿉니다.'))
     page(h2('42-9','같은 원작, 애니메이션으로 10분')+'<p>드라마가 두 사람의 얼굴에 10분을 쓴다면, 애니메이션은 세계 전체에 10분을 씁니다. 같은 이야기를 두 번 하지 않으려고 잘하는 것을 나누었습니다. 다음 쪽이 그 첫 1분입니다.</p>'
          +'<div class="grid g2">'+im('g519',46,'드라마. 말하지 못하는 얼굴을 오래 본다')+im('an_n4',46,'애니메이션. 사람 키보다 높은 편지의 파도')+'</div>'
          +table(['','단편 드라마','단편 애니메이션'],[['길이','9분 40초, 9장면 57컷','9분 40초, 10장면 64컷'],['질문','알고도 묻지 않은 것은 죄인가','읽지 않고 누른 "예"는 누구의 것인가'],['만드는 사람','서른 명, 사흘 촬영','한 사람'],['잘하는 것','눈빛, 침묵, 실제 종이의 무게','크기가 바뀌는 세계, 군중, 상징']],['18%','41%','41%'])
          +h2('','애니메이션 열 장면')+small(table(['장면','제목','하는 일','컷','시간'],D['ani'],['9%','20%','43%','9%','19%'])))
-    cell_=lambda q:f'<div style="position:relative"><img src="{IMG}pm_{q[1]}.jpg" style="width:100%;height:55mm;object-fit:cover;display:block"><div style="font-size:8.6pt;line-height:1.45;color:#d9d9dd;margin-top:1.2mm"><b style="color:#e0636b">{q[0]}</b> <span style="color:#8b8b90">{q[2]}초</span> {q[3]}</div></div>'
-    page('<div style="position:absolute;inset:0;background:#0d0e10"></div><div style="position:absolute;left:8mm;right:8mm;top:9mm"><b style="color:#fff;font-size:12pt">애니메이션 콘티, 첫 여덟 컷</b> <span style="color:#8b8b90;font-size:8.6pt;margin-left:2mm">처음 1분. 회색 도시에서 지하 보관실로</span></div><div style="position:absolute;left:8mm;right:8mm;top:19mm;display:grid;grid-template-columns:1fr 1fr;gap:4mm 4mm">'+''.join(cell_(q) for q in D['ani12'][:8])+'</div>'+f'<div style="position:absolute;right:8mm;bottom:5mm;font-size:7.2pt;color:#8b8b90">{len(lib.PAGES)+1}</div>',cls='dark bleed',head=False)
+    cell_=lambda q:f'<div><img src="{IMG}pm_{q[1]}.jpg" style="width:100%;height:46.4mm;object-fit:cover;display:block"><div style="font-size:8.4pt;line-height:1.45;color:#d9d9dd;margin-top:1.3mm"><b style="color:#e0636b">{q[0]}</b> <span style="color:#8b8b90">{q[2]}초</span> {q[3]}</div></div>'
+    page('<div style="position:absolute;inset:0;background:#0d0e10"></div><div style="position:absolute;left:19mm;right:19mm;top:25mm;display:grid;grid-template-columns:1fr 1fr;gap:6mm 5mm">'+''.join(cell_(q) for q in D['ani12'][:8])+'</div>'+f'<div style="position:absolute;left:19mm;right:25mm;bottom:15mm;display:flex;justify-content:space-between;align-items:baseline;font-size:8pt;color:#d9d9dd"><span><b>애니메이션 콘티, 첫 여덟 컷</b> <span style="color:#8b8b90;margin-left:2mm">처음 1분. 회색 도시에서 지하 보관실로</span></span><span style="font-size:7.2pt;color:#8b8b90">{len(lib.PAGES)+1}</span></div>',cls='dark bleed',head=False)
     F='<div style="background:#F4F3F1;height:{h}mm"></div>'
     cell=lambda t,h=9:f'<div><span style="font-size:7.6pt;font-weight:700;color:var(--sub);display:block;margin-bottom:1mm">{t}</span><div style="background:#F4F3F1;height:{h}mm"></div></div>'
     blk='<div style="display:grid;grid-template-columns:58mm 1fr;gap:4mm;margin-bottom:4mm"><div style="background:#F4F3F1;height:30mm"></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2mm">'+''.join(cell(t) for t in ('컷, 초','크기, 앵글','렌즈, 움직임','LED, 실물'))+f'<div style="grid-column:span 2">{cell("하는 일",10)}</div><div style="grid-column:span 2">{cell("대사, 빛, 소리",10)}</div></div></div>'

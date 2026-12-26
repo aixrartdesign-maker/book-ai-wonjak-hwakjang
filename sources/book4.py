@@ -62,10 +62,12 @@ def strips(ep, t):
     from PIL import Image as _I
     import glob as _g
     n = len(_g.glob(f'img/wt{ep}_*.jpg')); hs = [_I.open(f'img/wt{ep}_{i}.jpg').size[1] for i in range(1, n + 1)]
-    w = min(92, 274 * 800 / max(hs)); g = (210 - 2 * w) / 3
+    # 위 25mm, 아래 30mm는 본문 쪽과 같은 여백. 제목은 쪽번호와 같은 아래 줄에 둔다.
+    w = min(80, 242 * 800 / max(hs)); g = 5.0; x0 = (210 - 2 * w - g) / 2
     for k in range(0, n, 2):
-        c = ''.join(f'<img src="{IMG}wt{ep}_{i}.jpg" style="position:absolute;left:{g + (i - k - 1) * (w + g):.2f}mm;top:14mm;width:{w:.2f}mm;height:auto">' for i in (k + 1, k + 2))
-        page(f'<div style="position:absolute;inset:0;background:#090a0c"></div><div style="position:absolute;left:{g:.2f}mm;top:6.6mm;font-size:8pt;font-weight:700;color:#d9d9dd;letter-spacing:.04em">{ep}화 「{t}」 전체 컷 <span style="color:#8b8b90;font-weight:400;margin-left:2mm">{k // 2 + 1}/{n // 2}. 왼쪽 줄을 다 읽고 오른쪽 줄로</span></div><div style="position:absolute;right:{g:.2f}mm;bottom:5mm;font-size:7.2pt;color:#8b8b90">{len(lib.PAGES) + 1}</div>' + c, cls='dark bleed', head=False)
+        c = ''.join(f'<img src="{IMG}wt{ep}_{i}.jpg" style="position:absolute;left:{x0 + (i - k - 1) * (w + g):.2f}mm;top:25mm;width:{w:.2f}mm;height:auto">' for i in (k + 1, k + 2))
+        odd = (len(lib.PAGES) + 1) % 2
+        page(f'<div style="position:absolute;inset:0;background:#090a0c"></div>' + c + f'<div style="position:absolute;left:25mm;right:25mm;bottom:15mm;display:flex;justify-content:space-between;align-items:baseline;flex-direction:{"row" if odd else "row-reverse"};font-size:8pt;color:#d9d9dd"><span><b>{ep}화 「{t}」 전체 컷</b> <span style="color:#8b8b90;margin-left:2mm">{k // 2 + 1}/{n // 2}. 왼쪽 줄을 다 읽고 오른쪽 줄로</span></span><span style="font-size:7.2pt;color:#8b8b90">{len(lib.PAGES) + 1}</span></div>', cls='dark bleed', head=False)
 
 
 def episodes():

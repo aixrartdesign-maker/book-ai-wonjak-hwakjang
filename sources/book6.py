@@ -167,7 +167,7 @@ def revisions():
              ['9판(최종)', '58,029', '741', '16', '인물 외형 묘사 8곳 추가(+582자)']], ['14%', '18%', '14%', '10%', '44%'])
          + h2('6-6', '공간과 사물에도 뜻을 담는다') +
          table(['공간과 사물', '소설에서 하는 일', '그림으로 옮길 때'], [['유리성', '모두 보이지만 아무도 보지 않는 도시', '회색 유리 빌딩, 창마다 같은 화면'], ['지하 3층 보관실', '잊힌 기록이 남아 있는 곳', '끝없는 서가, 천장 전등 하나'], ['흰 기차', '떠났다가 빈 채로 돌아온다', '색 없는 도시를 가르는 흰 선'], ['온실 테라스', '다정한 편지에 나오는 따뜻한 곳', '회색 세계에서 유일한 초록 잎'], ['일정표의 빈칸', '적지 않은 것이 말을 한다', '같은 자리에 반복되는 흰 네모']], ['22%', '40%', '38%'])
-         + '<div style="display:flex;justify-content:flex-end;align-items:center;gap:6mm;margin-top:5mm"><span class="note" style="text-align:right">원고가 바뀌는 동안<br>그대로 남은 장면.<br>2장의 무화과 한 상자</span><img src="' + IMG + 'vig_02.jpg" style="height:34mm"></div>')
+         + '<div style="position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 62mm;gap:10mm;align-items:end"><div><b class="red" style="font-size:9pt">끝까지 그대로 남은 장면</b><b style="display:block;font-size:13pt;margin:1mm 0 1.4mm">2장, 무화과 한 상자</b><span style="color:var(--sub);font-size:9.4pt;line-height:1.7">문장은 아홉 번 바뀌었지만 이 상자는 1판부터 9판까지 같은 자리에 있습니다.</span></div><img src="' + IMG + 'vig_02.jpg" style="width:100%;display:block"></div>')
     page(h2('6-7', '전후 — 외형 묘사 추가(9판)') +
          '<p>9판에서는 삽화와 웹툰을 위해 인물의 겉모습을 한두 문장씩 더했습니다. 예를 들어 소금에게는 "긴 머리를 연필 한 자루로 대충 틀어 올리는" 버릇이, 검은여우에게는 "은빛 머리, 여우 머리 장식 지팡이"가, '
          '공작에게는 "청록빛 긴 코트와 공작 깃털 브로치"가 생겼습니다. 이 문장들이 그대로 그림 프롬프트의 인물 문장이 됐습니다.</p>'
