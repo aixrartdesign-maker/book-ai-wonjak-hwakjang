@@ -43,8 +43,11 @@ def fld(l, v, hot=False):
 def btn(t, hot=True): return f'<span style="display:inline-block;background:{"var(--red)" if hot else "#ededef"};color:{"#fff" if hot else "#333"};border-radius:1mm;padding:1mm 3.4mm;font-weight:700;font-size:7.6pt">{t}</span>'
 
 
+def shot(n): return f'<img src="{IMG}{n}.jpg" style="width:100%;display:block;border:.2mm solid #d1d9e0;border-radius:1.4mm">'
+
+
 def two(n, t, d, w):
-    return (f'<div style="display:grid;grid-template-columns:62mm 1fr;gap:8mm;align-items:center;margin:0 0 15mm"><div><div style="font-size:20pt;font-weight:800;color:var(--red);line-height:1">{n}</div>'
+    return (f'<div style="display:grid;grid-template-columns:54mm 1fr;gap:7mm;align-items:center;margin:0 0 9mm"><div><div style="font-size:20pt;font-weight:800;color:var(--red);line-height:1">{n}</div>'
             f'<b style="font-size:11.6pt;display:block;margin:2mm 0 1.6mm">{t}</b><span style="font-size:9.2pt;line-height:1.65;color:var(--sub);display:block">{d}</span></div>{w}</div>')
 
 
@@ -63,12 +66,12 @@ def github_guide(ch):
          + dia(svg, '내 컴퓨터의 파일이 저장소를 거쳐 웹사이트가 되는 길', '그림 19-1')
          + table(['낱말', '쉬운 뜻'], [['저장소(Repository)', '작품 하나를 담는 폴더. 책마다 하나씩 만들고 이름 앞에 book-을 붙인다'], ['커밋(Commit)', '"여기까지 저장" 도장. 한 줄 메모를 함께 남긴다'], ['README', '저장소 첫 화면에 보이는 소개글'], ['Pages', '저장소를 웹사이트로 바꿔 주는 스위치']], ['28%', '72%'])
          + '<div class="cols">' + qr('qr_novel', 'https://aixrartdesign-maker.github.io/book-bunbyeol-ui-sidae/', '완성된 웹사이트 보기') + qr('qr_nrepo', 'https://github.com/aixrartdesign-maker/book-bunbyeol-ui-sidae', '그 저장소 보기') + '</div>')
-    page(h2('19-2', '직접 올려 보기') + '<p class="note" style="margin-bottom:6mm">github.com에서 무료 계정을 만든 뒤 시작합니다. 화면은 이해를 돕기 위해 간단히 다시 그린 것입니다.</p>'
-         + two(1, '저장소 만들기', '오른쪽 위 <b>+</b> 를 눌러 <b>New repository</b>를 고릅니다. 이름은 영어 소문자와 하이픈만 씁니다. 웹사이트로 공개하려면 <b>Public</b>을 고릅니다.', win('github.com/new', fld('Repository name', 'book-my-story', True) + '<div style="margin:0 0 3mm">● <b>Public</b> 누구나 볼 수 있음 &nbsp;&nbsp; ○ Private 나만 봄</div>' + btn('Create repository')))
-         + two(2, '파일 올리기', '<b>Add file → Upload files</b>를 누르고 폴더째 끌어다 놓습니다. 첫 화면 파일 이름은 반드시 <b>index.html</b>이어야 합니다.', win('book-my-story', btn('Add file ▾', False) + ' &nbsp;' + btn('Upload files') + '<div style="border:.5mm dashed #a9a9af;border-radius:1mm;text-align:center;color:var(--sub);padding:6mm 0;margin-top:3mm">여기에 끌어다 놓기<br><b style="color:var(--ink)">index.html · img · webtoon</b></div>'))
-         + two(3, '저장 도장 찍기', '아래로 내려 <b>Commit changes</b>를 누릅니다. 메모 칸에는 "1화 올림"처럼 나중에 알아볼 말을 적습니다.', win('Commit changes', fld('메모', '웹툰 1화 올림') + btn('Commit changes'))))
-    page(two(4, '웹사이트 켜기', '저장소의 <b>Settings → Pages</b>로 갑니다. Branch를 <b>main</b>, 폴더를 <b>/ (root)</b>로 고르고 <b>Save</b>를 누릅니다.', win('Settings › Pages', '<div style="display:flex;gap:3mm;align-items:end">' + fld('Branch', 'main ▾', True) + fld('Folder', '/ (root) ▾', True) + '<div style="padding-bottom:2.4mm">' + btn('Save') + '</div></div>'))
-         + two(5, '주소 확인하기', '1–2분 뒤 같은 화면 위쪽에 주소가 나타납니다. 휴대폰으로도 열어 보고, 이 주소를 QR 코드로 만들면 포스터나 책에 넣을 수 있습니다.', win('Settings › Pages', '<div style="font-size:8.6pt">Your site is live at</div><div style="font-weight:800;color:var(--red);margin:1mm 0 3mm">https://내아이디.github.io/book-my-story/</div>' + btn('Visit site', False)))
+    page(h2('19-2', '직접 올려 보기') + '<p class="note" style="margin-bottom:6mm">github.com에서 무료 계정을 만든 뒤 시작합니다. 버튼 이름과 색은 실제 화면을 따랐고, 누를 곳에 빨간 테두리를 둘렀습니다.</p>'
+         + two(1, '저장소 만들기', '오른쪽 위 <b>+</b> 를 눌러 <b>New repository</b>를 고릅니다. 이름은 영어 소문자와 하이픈만 씁니다. 웹사이트로 공개하려면 <b>Public</b>을 고릅니다.', shot('gh2_new'))
+         + two(2, '파일 올리기', '<b>Add file → Upload files</b>를 누르고 폴더째 끌어다 놓습니다. 첫 화면 파일 이름은 반드시 <b>index.html</b>이어야 합니다.', shot('gh2_up'))
+         + two(3, '저장 도장 찍기', '아래로 내려 <b>Commit changes</b>를 누릅니다. 메모 칸에는 "1화 올림"처럼 나중에 알아볼 말을 적습니다.', shot('gh2_commit')))
+    page(two(4, '웹사이트 켜기', '저장소의 <b>Settings → Pages</b>로 갑니다. Branch를 <b>main</b>, 폴더를 <b>/ (root)</b>로 고르고 <b>Save</b>를 누릅니다.', shot('gh2_pages'))
+         + two(5, '주소 확인하기', '1–2분 뒤 같은 화면 위쪽에 주소가 나타납니다. 휴대폰으로도 열어 보고, 이 주소를 QR 코드로 만들면 포스터나 책에 넣을 수 있습니다.', shot('gh2_live'))
          + h2('19-3', '자주 막히는 곳') +
          table(['증상', '까닭과 해결'], [['404 화면이 나온다', '첫 파일 이름이 index.html인지, Pages가 켜졌는지 확인하고 2분 기다린다'], ['그림이 안 보인다', '파일 이름의 대소문자가 다르다. 이름은 모두 영어 소문자로 통일한다'], ['고쳤는데 옛 화면이다', '브라우저가 옛 화면을 기억한다. 새로고침(Ctrl+F5) 한다'], ['올라가지 않는다', '웹에서는 파일 하나가 25MB까지다. 큰 PDF는 GitHub Desktop 프로그램으로 올린다(100MB까지)'], ['지우고 싶다', '파일을 열고 휴지통 아이콘을 누른 뒤 커밋한다. 옛 기록에는 남으므로 개인 정보는 처음부터 올리지 않는다']], ['26%', '74%'])
          + tip('직접 하기 어렵다면 Claude에게 "이 폴더를 GitHub에 올리고 웹사이트로 공개해 줘"라고 말해도 됩니다. 로그인만 본인이 하면 나머지는 맡길 수 있습니다. 다음 쪽부터가 그 기록입니다.'))
