@@ -17,7 +17,7 @@ def front():
          '<div style="font-weight:800;color:var(--ink);font-size:9.4pt;margin-bottom:2mm">나의 IP, OSMU 실습 — 소설 한 편을 웹툰, 애니메이션, 버추얼 프로덕션 드라마로</div>'
          '<div class="kv" style="grid-template-columns:18mm 1fr;font-size:7.8pt;margin:0 0 3mm">'
          '<span class="k">지은이</span><span>안지아</span><span class="k">펴낸곳</span><span>주식회사도쉼</span>'
-         '<span class="k">초판</span><span>2026년 12월</span><span class="k">ISBN</span><span>(인쇄 전 부여)</span>'
+         '<span class="k">초판</span><span>2026년 12월 25일</span><span class="k">ISBN</span><span>(인쇄 전 부여)</span>'
          '<span class="k">예제 원작</span><span>안지아 장편소설 『분별의 시대』(주식회사도쉼)</span>'
          '</div><div class="cols" style="margin:0 0 4mm">' + qr('qr_book', 'https://aixrartdesign-maker.github.io/book-ai-wonjak-hwakjang/', '이 책의 웹사이트') + qr('qr_novel', 'https://aixrartdesign-maker.github.io/book-bunbyeol-ui-sidae/', '예제 원작·웹툰 보기') + '</div>'
          '<div class="mini">이 책에 실린 그림은 지은이가 Claude와 Higgsfield를 함께 써서 만든 결과물이며, 각 단계의 프롬프트와 스크립트는 공개 저장소에 있습니다. '
@@ -187,7 +187,7 @@ def part2():
          + h2('4-4', '장 제목 다듬기') +
          '<p>20개 장 제목은 모두 짧은 명사구로 맞췄습니다. "갱신 알림", "무화과 한 상자", "거미줄", "액자 바깥", "검은 사흘", "메네, 메네, 데겔", "첫눈". 제목만 읽어도 이야기의 흐름과 상징이 보이도록 했습니다. '
          '장 제목은 웹툰 회차 제목을 정할 때도 그대로 후보가 됩니다.</p>'
-         + spread('bk_sp_toc', '상영 안내와 상징 소개 쪽. 소설을 여는 두 쪽에서 규칙과 소품을 먼저 보여 줍니다.', '그림 4-1', 118, line=False))
+         + spread('bk_sp_toc', '상영 안내와 상징 소개 쪽. 소설을 여는 두 쪽에서 규칙과 소품을 먼저 보여 줍니다.', '그림 4-1', 118))
     book6.revisions()
     page(chapter('05', '조판 — 판형·글꼴·쪽수', '인쇄소에 보낼 PDF는 화면에서 보는 PDF와 다릅니다. 재단 여백, 쪽수의 배수, 장이 시작하는 쪽까지 규칙이 있습니다.')
          + h2('5-1', '판형과 여백') +
@@ -205,7 +205,7 @@ def part2():
          + code('<span class="k">BLEED</span>=8.504; <span class="k">TW</span>,<span class="k">TH</span>=430.866,637.795   <span class="c"># 152×225mm (pt)</span>\n<span class="k">BODY</span>=(<span class="s">\'Body\'</span>,10.0,19.6)              <span class="c"># 고운바탕 10pt / 행간 19.6pt</span>\n<span class="k">BOX</span>=(<span class="s">\'SansRegular\'</span>,8.6,15.2)        <span class="c"># 상자 글꼴</span>')
          + tip('조판 스크립트를 공개 저장소의 sources/ 폴더에 함께 올려 두면, 다국어판을 만들 때 번역 원고만 바꿔 같은 모양으로 다시 짤 수 있습니다.')
          + spread('bk_sp_title', '표제지와 등장인물을 적은 속표지. 제목의 \'의\'에서 ㅇ 하나만 빨간 핏방울로 그렸습니다. 이 빨간 점 하나가 이후 포스터·웹툰 제목까지 이어집니다.', '그림 5-1', 150))
-    page(spread('bk_sp_open', '장도비라(왼쪽)와 본문 첫 쪽. 장도비라에는 그 장의 소품을 판화로 넣었습니다.', '그림 5-2', 142, line=False)
+    page(spread('bk_sp_open', '장도비라(왼쪽)와 본문 첫 쪽. 장도비라에는 그 장의 소품을 판화로 넣었습니다.', '그림 5-2', 142)
          + spread('bk_sp_web', '거미줄 판화가 꽉 찬 쪽(왼쪽)과 다음 장도비라. 전면 판화는 재단 여백까지 이어집니다.', '그림 5-3', 142))
     page(spread('bk_sp_part', '1부 「편지함」의 펼침면. 부 표지와 전면 판화가 마주 봅니다.', '그림 5-4', 142))
     page(h2('5-4', '재단 여백과 접지') + '<p>인쇄소가 요구하는 규칙 두 가지를 그림으로 보면 이렇습니다. 그림은 재단선 바깥까지 이어지고, 쪽수는 종이를 접는 단위인 8의 배수로 맞춥니다.</p>'

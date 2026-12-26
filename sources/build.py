@@ -37,7 +37,7 @@ for k,p in enumerate(PAGES):
     for j in range(3):
         if p['body']==f'__TOC{j+1}__':
             idx=chunks[j] if j<len(chunks) else []
-            p['body']=(title if j==0 else '')+(toc_html(idx[0],idx[-1]+1) if idx else '')
+            p['body']='<div class="tocw">'+(title if j==0 else '')+(toc_html(idx[0],idx[-1]+1) if idx else '')+'</div>'
 # 찾아보기
 terms={}
 for t in book6.INDEX_TERMS:
