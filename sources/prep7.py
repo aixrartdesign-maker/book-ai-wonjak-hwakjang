@@ -10,15 +10,21 @@ S={'507':('9jlnny',(795,309,15)),'508':('gifpe7',(767,313,9)),'108':('c51e1v',(7
 for k,(b,e) in S.items():
     a=g(b); a=eye(a,*e) if e else a; cv2.imwrite(I+f'pm_g{k}.jpg',a,[1,92])
 # 키와 크기 표
-C=cv2.imread('/home/claude/w7/img/g_scale.jpg'); d=g('985fi2'); print(C.shape,d.shape)
+C=cv2.imread('/home/claude/cons/g_scale_src.jpg'); d=g('985fi2'); print(C.shape,d.shape)
 f=np.full((d.shape[0]+2,d.shape[1]+2),0,np.uint8); dd=d.copy(); w=(d.min(2)>228).astype('uint8'); n,l=cv2.connectedComponents(w); bg=np.isin(l,[l[5,5],l[1500,800]])
 al=cv2.GaussianBlur((~bg).astype('float32'),(0,0),1.2); al=np.clip((al-.5)*2,0,1); ys=slice(505,1866); xs=slice(175,1425); d,al=d[ys,xs],al[ys,xs]; hs=cv2.cvtColor(d,cv2.COLOR_BGR2HSV); sh=(hs[...,1]<70)&(hs[...,2]>95); sh[:al.shape[0]-600]=False; al[cv2.dilate(sh.astype('uint8'),np.ones((5,5)))>0]=0
 np.save('/tmp/k/al.npy',al); s=114*4.4/d.shape[0]; d=cv2.resize(d,None,fx=s,fy=s,interpolation=cv2.INTER_AREA); al=cv2.resize(al,(d.shape[1],d.shape[0]),interpolation=cv2.INTER_AREA)[...,None]
 cols=np.where((C[300:640].min(2)<170).any(0))[0]; gaps=np.where(np.diff(cols)>60)[0]; x0=int(cols[gaps[-1]+1])-60; print('crt from',x0)
 W=x0+70+d.shape[1]+60; N=np.full((C.shape[0],W,3),255,np.uint8); N[:,:x0]=C[:,:x0]
 from PIL import Image,ImageDraw,ImageFont
+from rembg import remove,new_session
+def bro():
+    p=Image.fromarray(g('1tum9h')[...,::-1]); o=remove(p,session=new_session('isnet-general-use')); m=np.array(o); al=m[...,3]; ys,xs=np.where(al>60); return m[ys.min():ys.max()+1,xs.min():xs.max()+1]
 for cm in range(0,201,20): y=900-cm*4.4; cv2.rectangle(N,(x0-2,int(y-(1 if cm else 0))),(W-10,int(y+1)),(234,236,236),-1)
 y1=900; h,w_=d.shape[:2]; r=N[y1-h:y1,x0+70:x0+70+w_].astype('f'); N[y1-h:y1,x0+70:x0+70+w_]=(r*(1-al)+d*al).astype('uint8')
+B=bro(); hh=int(178*4.4); ww=int(B.shape[1]*hh/B.shape[0]); B=cv2.resize(B,(ww,hh),interpolation=cv2.INTER_AREA); X=(N[100:905].min(2)<150).any(0); cx=1300; N[:905,1130:1450]=255
+for cm in range(0,201,20): y=900-cm*4.4; cv2.rectangle(N,(1129,int(y-(1 if cm else 0))),(1451,int(y+1)),(234,236,236),-1)
+al2=B[...,3:4].astype('f')/255; x1=cx-ww//2; N[900-hh:900,x1:x1+ww]=(N[900-hh:900,x1:x1+ww]*(1-al2)+B[...,2::-1]*al2).astype('uint8')
 P=Image.fromarray(N[...,::-1]); q=ImageDraw.Draw(P); q.text((x0+70+w_/2,924),'데겔 40cm, 책상 72cm',font=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',30,index=1),fill=(23,23,26),anchor='ma'); P.save(I+'pm_g_scale.jpg',quality=93); print(P.size)
 # 평면도
 def plan(b,out,cones,labels):

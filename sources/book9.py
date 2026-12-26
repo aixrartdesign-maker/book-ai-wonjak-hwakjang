@@ -24,7 +24,7 @@ def film():
     def cut(a,b,no,t,intro):
         g=''.join(f'<div style="font-size:8.8pt;line-height:1.5"><img src="{IMG}fin{i:02d}.jpg" style="width:100%;height:45mm;object-fit:cover;display:block;margin-bottom:1.6mm;border-radius:1mm"><b style="font-size:10.6pt">{n}</b> <span style="color:var(--mute);font-size:8pt">{tm}</span><br><span style="color:var(--sub)">{d}</span>'+(f'<br><b class="red">{w}</b>' if w else '')+'</div>' for i,(n,tm,d,w) in list(enumerate(F,1))[a:b])
         page(h2(no,t)+f'<p>{intro}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:7mm 6mm;margin-top:3mm">{g}</div>')
-    cut(0,6,'41-1','모인다 — 0초에서 15초','불을 켜고, 사람을 모으고, 도구를 손에 익힙니다. 빨간 글씨는 그 장면을 몇 주차에 배우는지이며, 214쪽의 15주 계획을 따릅니다.')
+    cut(0,6,'41-1','모인다 — 0초에서 15초','불을 켜고, 사람을 모으고, 도구를 손에 익힙니다. 빨간 글씨는 그 장면을 몇 주차에 배우는지이며, 214쪽 전공 실습의 15주 계획을 따릅니다.')
     cut(6,12,'41-2','만든다 — 15초에서 31.5초','공간을 짓고, 다른 사람이 되고, 벽 앞에서 찍습니다. 이 수업의 한가운데입니다.')
     cut(12,18,'41-3','보여 준다 — 31.5초에서 51초','함께 보고, 박수를 받고, 다음 이야기를 고릅니다. 마지막 장면은 여러분의 차례입니다.')
     page(h2('41-4','영상 속 한 학기')+'<p>영상의 순서와 배우는 순서는 조금 다릅니다. 아래 표는 배우는 순서입니다. 앞의 여덟 주는 반 전체가 한 편을, 뒤의 일곱 주는 여섯 명이 자기 이야기를 만듭니다.</p>'

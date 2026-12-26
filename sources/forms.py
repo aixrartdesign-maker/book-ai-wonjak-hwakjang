@@ -96,7 +96,7 @@ def angle_page():
     A = [('sk_1', '아이레벨 · 와이드', '사람 눈높이. 공간이 먼저 말하게 한다', '첫 컷은 장소 소개!'), ('sk_2', '로우 앵글 · 풀샷', '아래에서 올려다본다. 작은 사람도 커 보인다', '소금이 결심한 뒤에만'),
          ('sk_3', '어깨너머(OTS)', '누가 무엇을 보는지 한 화면에', '180도 선 넘지 말 것'), ('sk_4', '익스트림 클로즈업', '생각을 보여 준다. 한 편에 두세 번만', '왼쪽 눈은 갈색'),
          ('sk_5', '하이 앵글(부감)', '위에서 내려다본다. 혼자라는 느낌', '편지는 원으로 깔기'), ('sk_6', '투샷 · 바스트', '두 인물의 거리가 관계다', '손이 먼저, 눈은 나중')]
-    page(h2('', '카메라 각도와 샷 크기 읽기') + '<p>이번에는 각도와 크기로 읽습니다. 파란 글씨는 감독의 메모입니다.</p>'
+    page(h2('', '카메라 각도와 샷 크기 읽기') + '<p>이번에는 각도와 크기로 읽습니다. 손글씨는 감독의 메모입니다.</p>'
          + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm 8mm">' + ''.join(f'<div><img src="{IMG}{i}.jpg" style="width:100%;height:48.5mm;object-fit:contain;display:block"><b style="font-size:10pt;display:block;margin-top:1.4mm">{t}</b><span class="note">{d}</span>{hw("→ " + m, "", -1)}</div>' for i, t, d, m in A) + '</div>')
 
 

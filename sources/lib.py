@@ -108,10 +108,10 @@ figure.grow.contain img { object-fit:contain; }
 .spread img { width:100%; border:.15mm solid #c9c9cd; border-radius:0; } .spread img + img { border-left:0; } .spread.nl img { border:0; }
 img[src*='/bk_'],img[src*='cover_v2'] { border:.25mm solid #b9b9be; box-sizing:border-box; border-radius:0 !important; }
 .bdr img { border:.25mm solid #b9b9be; border-radius:0; width:auto !important; max-width:100%; margin:0 auto; } .bdr figcaption { text-align:center; }
-.hw { font-family:'PenL','Pen'; font-size:14pt; line-height:1.22; color:#2b3350; letter-spacing:0; font-weight:400; }
+.hw { font-family:'PenL','Pen'; font-size:14pt; line-height:1.22; color:#56565a; letter-spacing:0; font-weight:400; }
 .hw.r { color:#c0323c; }
 .hwx .hw, .hwx table.hand td { color:transparent !important; }
-table.hand td { font-family:'PenL','Pen'; font-size:14pt; line-height:1.2; color:#2b3350; font-weight:400 !important; }
+table.hand td { font-family:'PenL','Pen'; font-size:14pt; line-height:1.2; color:#56565a; font-weight:400 !important; }
 ul.chk { list-style:none; padding:0; } ul.chk li { display:flex; gap:3mm; align-items:flex-start; margin-bottom:2.2mm; } ul.chk li::before { content:''; flex:0 0 3.8mm; height:3.8mm; border:.3mm solid #58585c; border-radius:.5mm; margin-top:1.1mm; }
 .chips { display:flex; height:9mm; border-radius:.8mm; overflow:hidden; margin:2mm 0 2mm; } .chips i { display:block; }
 .note { font-size:8.6pt; color:var(--sub); line-height:1.6; }

@@ -141,7 +141,7 @@ def part6():
          + over('fl_cls', 72, '', '')
          + '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7mm 6mm;margin-top:4mm">' + ''.join(f'<div><div style="display:flex;align-items:flex-end;gap:2mm;height:18mm"><img src="{IMG}crew_{k}.jpg" style="height:18mm;max-width:22mm;object-fit:contain;object-position:left bottom"><span style="font-size:20pt;font-weight:800;color:var(--red);line-height:1">{n}<span style="font-size:9pt">명</span></span></div><b style="display:block;font-size:10.4pt;margin:1.8mm 0 .6mm">{t}</b><span class="note" style="display:block;font-size:8.2pt">{d}</span></div>' for k, (n, t, d) in enumerate(cr, 1)) + '</div>'
          + dec('결정하는 사람을 미리 적습니다. 배경의 색과 밝기는 촬영감독, 배경의 내용은 감독과 버추얼 아트, 색 규칙은 원작자. 의견이 갈리면 이 줄로 돌아옵니다.'))
-    page(h2('39-1', '수업 개요') + '<p>프로젝트 기반 학습(PBL)과 블렌디드 러닝을 함께 씁니다. 설명은 영상으로 미리 보고, 스튜디오 시간은 손으로 씁니다.</p>'
+    page(h2('39-1', '수업 개요') + '<p>프로젝트 기반 학습(PBL)과 블렌디드 러닝을 함께 씁니다. 설명은 영상으로 미리 보고, 스튜디오 시간은 손으로 씁니다. 이 장은 <b>버추얼 프로덕션만 한 학기 동안 하는 전공 실습</b>입니다. 책 전체로 하는 15주 계획은 29장에 있습니다.</p>'
          + table(['항목', '내용'], [['대상', '영상 제작 기초를 마친 학년, 30명 안팎'], ['시간', '15주, 주 3시간(이론 1, 실습 2)'], ['PBL', '실제로 공개할 한 편을 함께 만든다. 의뢰인이 있는 과제를 후반부에 넣는다'], ['블렌디드', '온라인 사전 영상 30%, 스튜디오 대면 70%'], ['평가', '과정 기록 30, 결과물 30, 기술 정확도 20, 협업 20']], ['18%', '82%'])
          + h2('', '한 장으로 보는 제작 과정') + __import__('book9').pipemap()
          + h2('39-2', '미리 만들어 둘 영상 여덟 편') + '<div class="cols" style="gap:2mm 8mm">' + ''.join(f'<div><b style="color:var(--red);margin-right:3mm">{i}</b>{t}</div>' for i, t in enumerate(['LED 볼륨 한 바퀴', '천장 LED와 반사', '젠락과 셔터', '언리얼 첫 화면', 'MCP 연결과 검수', 'VP 콘티 읽는 법', '컬러 렌즈와 분장 안전', '콜시트와 현장 예절'], 1)) + '</div>')

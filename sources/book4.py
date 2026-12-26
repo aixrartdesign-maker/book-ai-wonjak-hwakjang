@@ -140,7 +140,7 @@ def deploy_extra():
          + '<div class="cols">' + qr('qr_novel', 'https://aixrartdesign-maker.github.io/book-bunbyeol-ui-sidae/', '원작·웹툰 사이트') + qr('qr_book', 'https://aixrartdesign-maker.github.io/book-ai-wonjak-hwakjang/', '이 책의 사이트') + '</div>')
 
 
-REVIMG = {1: ('v05', 'contain'), 2: ('vig_12', 'contain'), 3: ('an_family0w', 'contain'), 4: ('nw_e315', ''), 6: ('pl_010', '')}
+REVIMG = {1: ('v05', 'contain'), 2: ('vig_12', 'contain'), 3: ('an_familyw', 'contain'), 4: ('nw_e315', ''), 6: ('pl_010', '')}
 
 
 def review(no, items, tasks):
