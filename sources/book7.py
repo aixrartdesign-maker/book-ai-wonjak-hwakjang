@@ -152,7 +152,7 @@ def part6():
     book8.career()
     import book9; book9.film()
     import book10; book10.ppm()
-    page(h2('42-15', '한 학기 뒤에 남는 것') + over('vp_group', 88, '', '')
+    page(h2('42-11', '한 학기 뒤에 남는 것') + over('vp_group', 88, '', '')
          + '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6mm;margin:2mm 0 7mm">' + ''.join(f'<div><span style="font-size:20pt;font-weight:800;color:var(--red);line-height:1">{n}</span><b style="display:block;margin:1.4mm 0 .6mm">{t}</b><span class="note" style="font-size:8.4pt;display:block">{d}</span></div>' for n, t, d in [('2편', '크레딧', '공동작과 팀 작품에 이름과 직무가 남는다'), ('5종', '실무 문서', '콘티, PPM, 콜시트, 큐 시트, 과정 기록'), ('1회', '의뢰인 경험', '브리프, 수정, 납품을 끝까지'), ('1권', '포트폴리오', '현업의 의견을 거친 한 권')]) + '</div>'
          + h2('', 'PART 6 정리') + '<ul><li>결정은 촬영 전으로 당겨진다. 콘티에 방까지 그린다.</li><li>손이 닿는 것은 실물, 닿지 않는 것부터 LED.</li><li>렌즈와 심도가 벽의 한계를 가린다.</li><li>색은 숫자로 맞추고, 흑백으로 한 번 더 본다.</li><li>AI는 준비를 빠르게 하고, 촬영장의 결정은 사람이 한다.</li></ul>'
          + h2('', '실습 과제') + steps(['자기 이야기에서 공간 두 곳을 골라 LED와 실물을 나눈다.', 'VP 콘티 양식으로 여섯 컷을 그린다. 평면도를 꼭 넣는다.', '포토카드 한 장과 소품 목록 열 가지를 만든다.', '다섯 결함 가운데 하나를 골라 원인과 해결을 1분 영상으로 설명한다.']))
