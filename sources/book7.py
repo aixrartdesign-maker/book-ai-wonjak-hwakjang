@@ -1,6 +1,6 @@
 # PART 6 — LED 버추얼 프로덕션 웹드라마
 from lib import *
-import book4, book8, diagrams as D
+import book4, book8, book11, diagrams as D
 
 
 def rows(items, w='30mm'):
@@ -89,6 +89,7 @@ def part6():
          + h2('35-15', '지시문의 예') + prompt('이 단락을 VP 콘티 표로 바꿔 줘. 칸은 샷 / 렌즈 / 무빙 / LED 상태 / 실물 전경 / 조명 큐 / 소리.\nLED로 할 것과 실물로 할 것을 나누고, 모르는 것은 비워 둬.', '원작에서 콘티로')
          + point('좋은 지시문에는 <b>범위</b>(어디까지), <b>값</b>(얼마나), <b>금지</b>(무엇은 안 됨), <b>보고</b>(무엇을 알려 달라)가 들어 있습니다.')
          + gfig('vp_table', '시안을 펼쳐 놓고 고르는 시간. 만드는 시간보다 길어야 합니다.'))
+    book11.blender()
 
     # 36
     pp = [('vp_sb5', '콘셉트', '회색 세계, 빨강 한 점'), ('vp_pc_sogeum', '캐스팅과 분장', '네 사람과 단역, 짝눈'), ('vp_props', '미술과 소품', 'CRT, 삽, 편지 300통'), ('vp_ui_ue', 'LED 콘텐츠', '공간 네 가지'), ('vp_plan', '공간과 동선', '카메라 반경, 안전거리'), ('vp_sb4', '촬영과 조명', '35 / 50 / 85mm'), ('vp_web', '일정', 'D-30에서 D-day까지'), ('vp_flat', '안전과 권리', '렌즈, 초상권, AI 고지')]

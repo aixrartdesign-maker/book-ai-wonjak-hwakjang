@@ -318,3 +318,6 @@ def build(path_html, path_pdf):
         pg.pdf(path=path_pdf, width='210mm', height='297mm', print_background=True, prefer_css_page_size=True)
         b.close()
     return over
+
+
+def h3(t): return f'<h3>{t}</h3>'
