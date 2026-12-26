@@ -123,6 +123,16 @@ def ratio_form():
          + '<div style="display:flex;gap:8mm;margin-top:7mm">' + bx(47, 83.5, '9:16') + '<div>' + bx(105, 52.5, '360도(2:1). 가운데가 정면, 양 끝이 등 뒤') + '<div style="height:4mm"></div>' + lab('어디를 보게 할까 · 소리와 빛') + ln(3, 7.6) + '</div></div><div style="margin-top:6mm">' + lab('비율마다 버린 것과 얻은 것') + ln(3, 7.6) + '</div>')
 
 
+def ratio_sets():
+    bx = lambda w, h, t: f'<div style="{F};width:{w}mm;height:{h}mm;padding:1.4mm 2mm;font-size:7.6pt;color:var(--mute);flex:none">{t}</div>'
+    row = lambda i, w, h, t, n: f'<div style="display:flex;gap:6mm;margin-bottom:4.5mm">{bx(w, h, t)}<div style="flex:1">{lab(f"컷 {i}  ·  길이")}{ln(n, 7.6)}</div></div>'
+    nt = lambda t: f'<p class="note" style="margin-bottom:4mm">{t}</p>'
+    page(h2('', '실습 양식 — 21:9 가로') + nt('이어지는 네 컷을 그립니다. 인물을 한쪽 끝에 두고, 남은 자리에 무엇이 있는지 옆에 적습니다.') + ''.join(row(i, 112, 48, '21:9', 5) for i in range(1, 5)))
+    page(h2('', '실습 양식 — 9:16 세로') + nt('휴대폰으로 볼 여섯 컷입니다. 위에서 아래로 시선이 내려가게 그립니다.')
+         + '<div style="display:grid;grid-template-columns:repeat(3,47mm);justify-content:space-between;row-gap:5mm">' + ''.join(f'<div>{bx(47, 83.5, "9:16")}<div style="height:1.6mm"></div>{lab(f"컷 {i}")}{ln(1, 5.5)}</div>' for i in range(1, 7)) + '</div>')
+    page(h2('', '실습 양식 — 360도') + nt('가운데가 정면, 양 끝이 등 뒤입니다. 소리와 빛으로 어디를 보게 할지 옆에 적습니다.') + ''.join(row(i, 120, 60, '<span style="display:flex;justify-content:space-between"><i style="font-style:normal">뒤</i><i style="font-style:normal">왼쪽</i><i style="font-style:normal">정면</i><i style="font-style:normal">오른쪽</i><i style="font-style:normal">뒤</i></span>', 6) for i in range(1, 4)))
+
+
 def decision_sample():
     H = lambda t: t.replace('<table>', '<table class="hand">')
     page(h2('', '견본 — 결정 기록과 회차 구성표') + '<p class="note">이 작품을 만들며 나온 말과 고친 결과를 양식에 옮겨 적은 예입니다. "예쁘게"처럼 넓은 말 대신 <b>무엇이, 왜, 어떻게</b>를 적습니다.</p>'
@@ -139,7 +149,7 @@ def decision_sample():
 
 
 def all_forms():
-    story_sample(); story_form(); angle_page(); webtoon_sample(); webtoon_form(); ratio_sample(); ratio_form(); decision_sample(); decision_form()
+    story_sample(); story_form(); angle_page(); webtoon_sample(); webtoon_form(); ratio_sample(); ratio_form(); ratio_sets(); decision_sample(); decision_form()
 
 
 def planner_guide():

@@ -105,9 +105,11 @@ figure.grow.contain img { object-fit:contain; }
 .grid > figure.grow img { flex:1 1 0; min-height:0; height:auto; }
 .memo-lines i { display:block; height:9mm; border-bottom:.15mm solid #d4d4d7; }
 .bd { border:.15mm solid #c9c9cd; border-radius:0 !important; }
-.spread { display:grid; grid-template-columns:1fr 1fr; gap:0; border:.2mm solid #9d9da3; }
-.spread img { width:100%; height:100%; object-fit:cover; border:0; border-radius:0; } .spread img + img { border-left:.2mm solid #9d9da3; }
+.spread { display:grid; grid-template-columns:1fr 1fr; gap:0; }
+.spread img { width:100%; border:.15mm solid #c9c9cd; border-radius:0; } .spread img + img { border-left:0; } .spread.nl img { border:0; }
+.spread.ln { border:.2mm solid #9d9da3; } .spread.ln img { height:100%; object-fit:cover; border:0; } .spread.ln img + img { border-left:.2mm solid #9d9da3; }
 img[src*='/bk_'],img[src*='cover_v2'] { border:.25mm solid #b9b9be; box-sizing:border-box; border-radius:0 !important; }
+img[src*='bk_sp_chars'] { border:0 !important; }
 .bdr img { border:.25mm solid #b9b9be; border-radius:0; width:auto !important; max-width:100%; margin:0 auto; } .bdr figcaption { text-align:center; }
 .hw { font-family:'PenL','Pen'; font-size:14pt; line-height:1.22; color:#56565a; letter-spacing:0; font-weight:400; }
 .hw.r { color:#c0323c; }
@@ -200,7 +202,7 @@ def box(kind, label, text):
 def spread(name, cap='', no=None, w=160, line=True):
     no = _fno(no)
     c = f'<figcaption>{f"<b>{no}</b>" if no else ""}{cap}</figcaption>' if cap else ''
-    return f'<figure style="width:{w}mm;margin-left:auto;margin-right:auto"><div class="spread{"" if line else " nl"}"><img src="{IMG}{name}_L.jpg"><img src="{IMG}{name}_R.jpg"></div>{c}</figure>'
+    return f'<figure style="width:{w}mm;margin-left:auto;margin-right:auto"><div class="spread{" ln" if line=="ln" else "" if line else " nl"}"><img src="{IMG}{name}_L.jpg"><img src="{IMG}{name}_R.jpg"></div>{c}</figure>'
 
 
 def cards(n, items, h, contain=False):
